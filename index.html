@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LangkahKu – Pendamping Langkah Harian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Token dari DESIGN-SYS.md
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#0F766E', soft: '#CCFBF1' },
+            phone: { DEFAULT: '#0284C7', soft: '#E0F2FE' },
+            watch: { DEFAULT: '#7C3AED', soft: '#EDE9FE' },
+            warn: { DEFAULT: '#B45309', soft: '#FEF3C7' },
+            danger: '#B91C1C',
+            ink: '#0F172A',
+            muted: '#64748B',
+            bg: '#F1F5F9',
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          borderRadius: { card: '16px', btn: '12px' },
+          boxShadow: { card: '0 1px 2px rgb(15 23 42 / .06)' },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-bg text-ink font-sans antialiased">
+  <div class="max-w-[480px] mx-auto min-h-screen flex flex-col bg-bg">
+    <header id="appHeader" class="sticky top-0 z-20 bg-bg/95 backdrop-blur px-4 pt-4 pb-2 flex items-center gap-2"></header>
+    <main id="screen" class="flex-1 px-4 pb-28 space-y-4" tabindex="-1"></main>
+    <nav id="bottomNav" class="fixed bottom-0 inset-x-0 z-20 bg-white border-t border-slate-200" aria-label="Navigasi utama">
+      <div class="max-w-[480px] mx-auto grid grid-cols-4 h-16"></div>
+    </nav>
+  </div>
+
+  <!-- Sheet ubah target -->
+  <div id="sheetBackdrop" class="fixed inset-0 z-30 bg-ink/40 hidden"></div>
+  <section id="sheet" class="fixed inset-x-0 bottom-0 z-40 hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="max-w-[480px] mx-auto bg-white rounded-t-card p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h2 id="sheetTitle" class="text-base font-semibold">Ubah target langkah</h2>
+        <button id="sheetClose" class="w-11 h-11 rounded-btn hover:bg-bg" aria-label="Tutup">✕</button>
+      </div>
+      <div class="flex gap-2" id="quickTargets"></div>
+      <label class="block">
+        <span class="text-xs font-medium text-muted">Target harian (langkah)</span>
+        <input id="targetInput" type="number" inputmode="numeric" min="1000" max="50000" step="500"
+          class="mt-1 w-full h-12 border border-slate-300 rounded-btn px-3 text-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-primary" />
+      </label>
+      <p id="targetError" class="text-sm text-danger hidden">Target harus 1.000–50.000 langkah, kelipatan 500.</p>
+      <button id="targetSave" class="w-full h-12 rounded-btn bg-primary text-white font-semibold disabled:opacity-40">Simpan</button>
+    </div>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-sm px-4 py-2 rounded-btn opacity-0 transition-opacity pointer-events-none"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
