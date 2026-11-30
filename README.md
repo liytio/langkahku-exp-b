@@ -138,7 +138,7 @@ Mahasiswa usia 18–24 tahun yang memakai smartwatch dan HP Android, sering mele
 - [x] AC-09 Onboarding 3 kartu, dapat dilewati, hanya muncul sekali
 - [x] AC-10 Ubah target lewat sheet dengan validasi 1.000–50.000
 - [x] AC-11 Warna HP (sky) dan jam (violet) konsisten, selalu disertai ikon/teks
-- [x] AC-12 7 layar saling terhubung, rute tak dikenal kembali ke Beranda, tanpa error console, dicek pada 390px dan 1280px
+- [x] AC-12 7 layar saling terhubung, rute tak dikenal kembali ke Beranda, tanpa error console, dicek pada 360px, 390px, dan 1280px
 
 ## Catatan Temuan
 

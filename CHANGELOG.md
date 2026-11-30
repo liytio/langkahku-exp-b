@@ -2,6 +2,27 @@
 
 Semua perubahan penting pada proyek ini dicatat di sini. Nomor prompt mengacu pada [`PROMPT_LOG.md`](PROMPT_LOG.md).
 
+## [1.1.0] – 2026-11-30
+
+### Diubah – Penyempurnaan tampilan (`index.html`, `app.js`, `styles.css`)
+- **Ikon:** emoji (📱 ⌚ ⌂ ⇄ ▤ ↻ ↗ ⚠ ⓘ) yang tampil berbeda di tiap perangkat diganti ikon garis SVG stroke 2px sesuai DESIGN-SYS §4. Ditambahkan logo dan favicon.
+- **Beranda:** bar komposisi di bawah angka utama (ungu = tampil di jam, biru muda = tambahan dari HP), cincin progres lebih besar, ikon pada jarak dan kalori.
+- **Sumber Data:** penjelasan 3 langkah ditampilkan sebagai alur dengan ikon HP → jam → angka utama.
+- **Pratinjau Jam:** tiruan smartwatch dengan tali, bezel, dan jam; penanda “+670 dari HP” berbentuk pil. Ukuran jam tidak lagi memakai `scale`, sehingga muat di lebar 360px.
+- **Sinkronisasi:** ilustrasi jam ↔ HP; status tiap tahap memakai ikon centang/berputar/silang.
+- **Riwayat:** garis target putus-putus di grafik, bar komposisi kecil di setiap baris rincian.
+- **Bagikan:** kartu berlatar `primary` solid (sebelumnya gradasi ke teal-500 dengan kontras teks putih kurang).
+- **Navigasi bawah:** tab aktif ditandai latar `primary-soft` di belakang ikon.
+
+### Diperbaiki – Kepatuhan pada DESIGN-SYS dan INTERACTION
+- Warna di luar token (`teal-500`, `teal-800`, `sky-300`, `emerald-300`, `amber-300`, `slate-*`) diganti token atau turunan opasitasnya (`primary/90`, `ink/10`, `warn/30`, dll.).
+- Teks sekunder di atas latar `bg` memakai `ink/70`, karena `muted` (#64748B) di atas `bg` (#F1F5F9) hanya ±4,3:1, di bawah syarat 4,5:1 di INTERACTION §7. Teks `muted` tetap dipakai di atas kartu putih (±4,8:1).
+- Cincin progres sekarang terbaca screen reader (`role="img"` + `aria-label`). Grafik riwayat, bar komposisi, dan pratinjau jam punya teks alternatif.
+- Animasi dimatikan untuk pengguna dengan `prefers-reduced-motion`.
+
+### Tidak diubah
+- Aturan data (`summarize()`), microcopy, alur, dan rute tetap sama. AC-01 sampai AC-12 dicek ulang lewat screenshot di lebar 360px, 390px, dan 1280px; tidak ada error di console. (Prompt 5)
+
 ## [1.0.2] – 2026-11-30
 
 ### Diperbaiki

@@ -2,8 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F766E" />
   <title>LangkahKu – Pendamping Langkah Harian</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F766E'/%3E%3Cpath d='M10 20v-2c0-1.8-.9-2.6-.9-4.7C9.1 11 10.4 8.5 12.8 8.5c1.5 0 2 1.4 2 2.8 0 2.5-1.6 4.5-1.6 6.9V20a1.6 1.6 0 1 1-3.2 0ZM22 23v-2c0-1.8.9-2.6.9-4.7 0-2.3-1.3-4.8-3.7-4.8-1.5 0-2 1.4-2 2.8 0 2.5 1.6 4.5 1.6 6.9V23a1.6 1.6 0 1 0 3.2 0Z' fill='white'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -33,9 +35,9 @@
 </head>
 <body class="bg-bg text-ink font-sans antialiased">
   <div class="max-w-[480px] mx-auto min-h-screen flex flex-col bg-bg">
-    <header id="appHeader" class="sticky top-0 z-20 bg-bg/95 backdrop-blur px-4 pt-4 pb-2 flex items-center gap-2"></header>
+    <header id="appHeader" class="sticky top-0 z-20 bg-bg/90 backdrop-blur px-4 pt-4 pb-3 flex items-center gap-3"></header>
     <main id="screen" class="flex-1 px-4 pb-28 space-y-4" tabindex="-1"></main>
-    <nav id="bottomNav" class="fixed bottom-0 inset-x-0 z-20 bg-white border-t border-slate-200" aria-label="Navigasi utama">
+    <nav id="bottomNav" class="fixed bottom-0 inset-x-0 z-20 bg-white/95 backdrop-blur border-t border-ink/10" aria-label="Navigasi utama">
       <div class="max-w-[480px] mx-auto grid grid-cols-4 h-16"></div>
     </nav>
   </div>
@@ -43,24 +45,27 @@
   <!-- Sheet ubah target -->
   <div id="sheetBackdrop" class="fixed inset-0 z-30 bg-ink/40 hidden"></div>
   <section id="sheet" class="fixed inset-x-0 bottom-0 z-40 hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="max-w-[480px] mx-auto bg-white rounded-t-card p-5 space-y-4 shadow-xl">
+    <div class="max-w-[480px] mx-auto bg-white rounded-t-card p-5 pt-3 space-y-4 shadow-xl sheet-up">
+      <div class="mx-auto w-10 h-1.5 rounded-full bg-ink/15" aria-hidden="true"></div>
       <div class="flex items-center justify-between">
         <h2 id="sheetTitle" class="text-base font-semibold">Ubah target langkah</h2>
-        <button id="sheetClose" class="w-11 h-11 rounded-btn hover:bg-bg" aria-label="Tutup">✕</button>
+        <button id="sheetClose" class="w-11 h-11 -mr-2 rounded-btn hover:bg-bg flex items-center justify-center text-ink/70" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-5 h-5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
       <div class="flex gap-2" id="quickTargets"></div>
       <label class="block">
         <span class="text-xs font-medium text-muted">Target harian (langkah)</span>
         <input id="targetInput" type="number" inputmode="numeric" min="1000" max="50000" step="500"
-          class="mt-1 w-full h-12 border border-slate-300 rounded-btn px-3 text-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-primary" />
+          class="mt-1 w-full h-12 border border-ink/20 rounded-btn px-3 text-lg font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" />
       </label>
       <p id="targetError" class="text-sm text-danger hidden">Target harus 1.000–50.000 langkah, kelipatan 500.</p>
-      <button id="targetSave" class="w-full h-12 rounded-btn bg-primary text-white font-semibold disabled:opacity-40">Simpan</button>
+      <button id="targetSave" class="w-full h-12 rounded-btn bg-primary text-white font-semibold hover:bg-primary/90 disabled:opacity-40">Simpan</button>
     </div>
   </section>
 
   <div id="toast" role="status" aria-live="polite"
-    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-sm px-4 py-2 rounded-btn opacity-0 transition-opacity pointer-events-none"></div>
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-sm font-medium px-4 py-2.5 rounded-btn shadow-lg opacity-0 transition-opacity pointer-events-none"></div>
 
   <script src="app.js"></script>
 </body>
