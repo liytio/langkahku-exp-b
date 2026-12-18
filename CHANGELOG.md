@@ -2,6 +2,20 @@
 
 Semua perubahan penting pada proyek ini dicatat di sini. Nomor prompt mengacu pada [`PROMPT_LOG.md`](PROMPT_LOG.md).
 
+## [1.2.0] – 2026-12-18
+
+### Diperbaiki
+- **Kontras teks di bawah 4,5:1** (`index.html`, `app.js`, `DESIGN-SYSTEM.md`)
+  - **Akar masalah:** Token `phone` (#0284C7) hanya 4,10:1 di atas kartu putih dan 3,57:1 di atas chip HP. Label Jarak/Kalori (4,34:1) dan pil di kartu Bagikan (3,63:1) juga kurang. Versi 1.1.0 hanya memperbaiki sebagian.
+  - **Solusi:** Token `phone` menjadi #0369A1 (sky-700), label Jarak/Kalori memakai `ink/70`, dan pil kartu Bagikan memakai latar `ink/25`.
+
+### Dokumentasi
+- Nama dokumen disesuaikan dengan ketentuan pengumpulan: `ACCEPTANCE.md` → `ACCEPTANCE-CRITERIA.md`, `DESIGN-SYS.md` → `DESIGN-SYSTEM.md`, `INTERACTION.md` → `INTERACTION-SPEC.md`. Catatan versi lama tetap memakai nama lama.
+- Menambahkan `PERBANDINGAN.md` dan gambar perbandingan Eksperimen A dan B.
+
+### Diuji
+- 12 kondisi layar di lebar 360px, 390px, dan 1280px: tidak ada error JavaScript dan tidak ada layout yang meluber. Di 390px semua teks memenuhi syarat kontras dan semua tombol minimal 44px. (Prompt 6)
+
 ## [1.1.0] – 2026-11-30
 
 ### Diubah – Penyempurnaan tampilan (`index.html`, `app.js`, `styles.css`)
@@ -21,7 +35,7 @@ Semua perubahan penting pada proyek ini dicatat di sini. Nomor prompt mengacu pa
 - Animasi dimatikan untuk pengguna dengan `prefers-reduced-motion`.
 
 ### Tidak diubah
-- Aturan data (`summarize()`), microcopy, alur, dan rute tetap sama. AC-01 sampai AC-12 dicek ulang lewat screenshot di lebar 360px, 390px, dan 1280px; tidak ada error di console. (Prompt 5)
+- Aturan data (`summarize()`), microcopy, alur, dan rute tetap sama. Tampilan dicek lewat screenshot, terutama di lebar 390px. Pemeriksaan lengkap di 360px, 390px, dan 1280px baru dilakukan di versi 1.2.0. (Prompt 5)
 
 ## [1.0.2] – 2026-11-30
 

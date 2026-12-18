@@ -1,4 +1,4 @@
-// LangkahKu – Eksperimen B (dibangun dari PRD + UX-SPEC + DESIGN-SYS + INTERACTION + ACCEPTANCE + AGENTS)
+// LangkahKu – Eksperimen B (dibangun dari PRD + UX-SPEC + DESIGN-SYSTEM + INTERACTION-SPEC + ACCEPTANCE-CRITERIA + AGENTS)
 // Semua data adalah simulasi (PRD §7).
 
 /* ---------- Data & aturan (UX-SPEC §5) ---------- */
@@ -63,7 +63,7 @@ function toast(msg) {
   toast.t = setTimeout(() => (el.style.opacity = '0'), 2500);
 }
 
-/* ---------- Ikon garis SVG, stroke 2px (DESIGN-SYS §4) ---------- */
+/* ---------- Ikon garis SVG, stroke 2px (DESIGN-SYSTEM §4) ---------- */
 const ICONS = {
   phone: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
   watch: '<circle cx="12" cy="12" r="6"/><path d="M12 10v2l1.5 1.5"/><path d="m16.1 7.7-.8-4.1a2 2 0 0 0-2-1.6h-2.6a2 2 0 0 0-2 1.6l-.8 4.1"/><path d="m7.9 16.3.8 4.1a2 2 0 0 0 2 1.6h2.6a2 2 0 0 0 2-1.6l.8-4.1"/>',
@@ -94,7 +94,7 @@ const SRC = {
   watch: { name: 'jam', label: 'Jam', icon: 'watch', text: 'text-watch', bg: 'bg-watch', soft: 'bg-watch-soft' },
 };
 
-/* ---------- Komponen (DESIGN-SYS §5) ---------- */
+/* ---------- Komponen (DESIGN-SYSTEM §5) ---------- */
 const Card = (inner, cls = '') => `<section class="bg-white rounded-card shadow-card p-5 fade-in ${cls}">${inner}</section>`;
 const CardTitle = (t, extra = '') => `<div class="flex items-center justify-between gap-2 mb-3"><h2 class="text-base font-semibold">${t}</h2>${extra}</div>`;
 const SourceLabel = (src) => `<span class="${SRC[src].text} font-semibold">dari ${SRC[src].name}</span>`;
@@ -216,9 +216,9 @@ function screenHome() {
       </div>
       <div class="grid grid-cols-2 gap-3 mt-4">
         <div class="bg-bg rounded-btn p-3 flex items-center gap-3">${IconBubble('pin', 'bg-white text-primary', 'w-9 h-9', 'w-4 h-4')}
-          <div><p class="text-xs text-muted">Jarak</p><p class="font-bold tabular-nums">${km(s.total)} km</p></div></div>
+          <div><p class="text-xs text-ink/70">Jarak</p><p class="font-bold tabular-nums">${km(s.total)} km</p></div></div>
         <div class="bg-bg rounded-btn p-3 flex items-center gap-3">${IconBubble('flame', 'bg-white text-primary', 'w-9 h-9', 'w-4 h-4')}
-          <div><p class="text-xs text-muted">Kalori</p><p class="font-bold tabular-nums">${kcal(s.total)} kkal</p></div></div>
+          <div><p class="text-xs text-ink/70">Kalori</p><p class="font-bold tabular-nums">${kcal(s.total)} kkal</p></div></div>
       </div>`)}
     ${LinkButton('#/bagikan', 'Bagikan langkah hari ini', 'share')}`;
 }
@@ -422,8 +422,8 @@ function screenShare() {
         <p class="text-sm text-white/90">${longDate(new Date())}</p>
         <p class="text-6xl font-extrabold tabular-nums tracking-tight mt-3">${fmt(s.total)}</p>
         <p class="mt-1 flex flex-wrap items-center gap-1.5 text-white/90">langkah · gabungan
-          <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-sm font-semibold">${Icon('phone', 'w-3.5 h-3.5')}HP</span> +
-          <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-sm font-semibold">${Icon('watch', 'w-3.5 h-3.5')}jam</span></p>
+          <span class="inline-flex items-center gap-1 rounded-full bg-ink/25 text-white px-2 py-0.5 text-sm font-semibold">${Icon('phone', 'w-3.5 h-3.5')}HP</span> +
+          <span class="inline-flex items-center gap-1 rounded-full bg-ink/25 text-white px-2 py-0.5 text-sm font-semibold">${Icon('watch', 'w-3.5 h-3.5')}jam</span></p>
         <p class="mt-6 flex items-center gap-1.5 text-sm font-semibold">${Icon('foot', 'w-4 h-4')}LangkahKu</p>
       </div>
     </div>
@@ -478,7 +478,7 @@ window.onboardDone = () => {
   if (location.hash === '#/') route(); else location.hash = '#/';
 };
 
-/* ---------- Sheet target (INTERACTION §4) ---------- */
+/* ---------- Sheet target (INTERACTION-SPEC §4) ---------- */
 function paintQuickTargets() {
   const cur = parseInt($('targetInput').value, 10);
   $('quickTargets').querySelectorAll('button').forEach((b) => {
@@ -514,7 +514,7 @@ $('targetSave').onclick = () => {
 };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
 
-/* ---------- Router (INTERACTION §1) ---------- */
+/* ---------- Router (INTERACTION-SPEC §1) ---------- */
 const ROUTES = {
   '/': screenHome, '/sumber': screenSources, '/jam': screenWatch, '/riwayat': screenHistory,
   '/sinkron': screenSync, '/bagikan': screenShare, '/kenalan': screenOnboard,

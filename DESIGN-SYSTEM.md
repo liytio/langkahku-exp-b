@@ -1,4 +1,4 @@
-# DESIGN-SYS – LangkahKu
+# DESIGN-SYSTEM – LangkahKu
 
 Design system untuk menjaga tampilan konsisten di semua layar.
 
@@ -8,7 +8,7 @@ Design system untuk menjaga tampilan konsisten di semua layar.
 |-------|-----|---------------|
 | `primary` | `#0F766E` (teal-700) | Tombol utama, angka utama, tab aktif |
 | `primary-soft` | `#CCFBF1` (teal-100) | Latar sorotan, progres |
-| `phone` | `#0284C7` (sky-600) | Semua yang berasal dari **HP** |
+| `phone` | `#0369A1` (sky-700) | Semua yang berasal dari **HP** |
 | `phone-soft` | `#E0F2FE` (sky-100) | Latar chip HP |
 | `watch` | `#7C3AED` (violet-600) | Semua yang berasal dari **jam** |
 | `watch-soft` | `#EDE9FE` (violet-100) | Latar chip jam |

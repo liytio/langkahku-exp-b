@@ -1,4 +1,4 @@
-# INTERACTION – LangkahKu
+# INTERACTION-SPEC – LangkahKu
 
 Spesifikasi interaksi, navigasi, status, dan microcopy.
 

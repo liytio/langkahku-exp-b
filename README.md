@@ -7,8 +7,9 @@ Aplikasi web pendamping pemantau langkah harian. Proyek ini adalah **Eksperimen 
 | **Penyusun** | Ragil Tri Prasytio (202310370311369), Kelas B |
 | **AI coding agent** | Claude (Anthropic) |
 | **Stack** | HTML, Tailwind CSS (CDN), JavaScript tanpa framework |
-| **Demo** | https://liytio.github.io/langkahku-exp-b/ |
+| **Link website** | https://liytio.github.io/langkahku-exp-b/ |
 | **Pembanding** | [Eksperimen A – PRD only](https://github.com/liytio/langkahku-exp-a) |
+| **Perbandingan A vs B** | [`PERBANDINGAN.md`](PERBANDINGAN.md) |
 | **Riwayat perubahan** | [`CHANGELOG.md`](CHANGELOG.md) |
 | **Riwayat prompt** | [`PROMPT_LOG.md`](PROMPT_LOG.md) |
 
@@ -20,14 +21,14 @@ Aplikasi web pendamping pemantau langkah harian. Proyek ini adalah **Eksperimen 
 |------|-----|
 | PRD (README ini; salinan asli di [`PRD.md`](PRD.md)) | Kebutuhan produk, isinya sama dengan Eksperimen A |
 | [`UX-SPEC.md`](UX-SPEC.md) | Persona, masalah inti, kebutuhan UX, arsitektur informasi, isi setiap layar, user flow |
-| [`DESIGN-SYS.md`](DESIGN-SYS.md) | Token warna, tipografi, spasi, dan komponen |
-| [`INTERACTION.md`](INTERACTION.md) | Navigasi, status sinkronisasi, microcopy, aksesibilitas |
-| [`ACCEPTANCE.md`](ACCEPTANCE.md) | Kriteria penerimaan AC-01 sampai AC-12 |
+| [`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md) | Token warna, tipografi, spasi, dan komponen |
+| [`INTERACTION-SPEC.md`](INTERACTION-SPEC.md) | Navigasi, status sinkronisasi, microcopy, aksesibilitas |
+| [`ACCEPTANCE-CRITERIA.md`](ACCEPTANCE-CRITERIA.md) | Kriteria penerimaan AC-01 sampai AC-12 |
 | [`AGENTS.md`](AGENTS.md) | Instruksi kerja untuk AI coding agent |
 
 **Struktur file kode:**
 ```
-index.html    Kerangka halaman, token Tailwind dari DESIGN-SYS, sheet target, toast
+index.html    Kerangka halaman, token Tailwind dari DESIGN-SYSTEM, sheet target, toast
 app.js        Data simulasi, aturan angka utama (summarize), router, 7 layar
 styles.css    Animasi dan gaya kecil yang tidak praktis dibuat dengan Tailwind
 ```

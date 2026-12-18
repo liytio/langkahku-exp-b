@@ -1,4 +1,4 @@
-# ACCEPTANCE – LangkahKu
+# ACCEPTANCE-CRITERIA – LangkahKu
 
 Kriteria penerimaan. Aplikasi dianggap selesai jika **semua** kriteria terpenuhi. Format: Given / When / Then.
 
@@ -15,7 +15,7 @@ Kriteria penerimaan. Aplikasi dianggap selesai jika **semua** kriteria terpenuhi
 
 ## AC-03 Penjelasan perbedaan (UXR-04)
 - **Given** pengguna di layar Sumber Data
-- **Then** tampil perbandingan HP vs jam, lencana “Dipakai” pada sumber utama, dan 3 kalimat penjelasan sesuai INTERACTION §6.
+- **Then** tampil perbandingan HP vs jam, lencana “Dipakai” pada sumber utama, dan 3 kalimat penjelasan sesuai INTERACTION-SPEC §6.
 
 ## AC-04 Rincian sumber mudah ditemukan (UXR-06)
 - **Then** layar Sumber Data dapat dicapai dalam ≤ 1 ketukan dari Beranda (tab bawah atau tombol “Kenapa beda?”).

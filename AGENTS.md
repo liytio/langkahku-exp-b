@@ -5,14 +5,14 @@ Kamu adalah AI coding agent yang membangun **LangkahKu**. Baca dokumen di repo i
 ## Urutan membaca
 1. `PRD.md` – apa produknya dan fitur apa saja.
 2. `UX-SPEC.md` – persona, masalah, kebutuhan UX, arsitektur informasi, dan isi setiap layar.
-3. `DESIGN-SYS.md` – warna, tipografi, spasi, dan komponen. **Gunakan token yang ada; jangan menambah warna baru.**
-4. `INTERACTION.md` – navigasi, status, microcopy, dan aksesibilitas. **Gunakan microcopy persis seperti tertulis.**
-5. `ACCEPTANCE.md` – definisi selesai. Periksa setiap kriteria sebelum menyatakan pekerjaan selesai.
+3. `DESIGN-SYSTEM.md` – warna, tipografi, spasi, dan komponen. **Gunakan token yang ada; jangan menambah warna baru.**
+4. `INTERACTION-SPEC.md` – navigasi, status, microcopy, dan aksesibilitas. **Gunakan microcopy persis seperti tertulis.**
+5. `ACCEPTANCE-CRITERIA.md` – definisi selesai. Periksa setiap kriteria sebelum menyatakan pekerjaan selesai.
 
-Jika dokumen saling bertentangan, urutan prioritas: ACCEPTANCE > INTERACTION > UX-SPEC > DESIGN-SYS > PRD.
+Jika dokumen saling bertentangan, urutan prioritas: ACCEPTANCE-CRITERIA > INTERACTION-SPEC > UX-SPEC > DESIGN-SYSTEM > PRD.
 
 ## Batasan teknis
-- HTML + Tailwind CSS (CDN, dengan `tailwind.config` berisi token dari DESIGN-SYS) + JavaScript murni. Tanpa framework dan tanpa proses build.
+- HTML + Tailwind CSS (CDN, dengan `tailwind.config` berisi token dari DESIGN-SYSTEM) + JavaScript murni. Tanpa framework dan tanpa proses build.
 - File: `index.html`, `app.js`. Boleh menambah `styles.css` untuk gaya kecil yang tidak bisa dibuat dengan Tailwind.
 - Semua data adalah simulasi di `app.js`. Tidak ada panggilan API eksternal.
 - Akses `localStorage` selalu dibungkus `try/catch`.
